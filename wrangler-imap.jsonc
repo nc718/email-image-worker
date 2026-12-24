@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "email-image-worker-imap",
+  "main": "src/index-imap.js",
+  "compatibility_date": "2026-12-24",
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "triggers": {
+    "crons": ["*/2 * * * *"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "IMAGE_JOBS",
+      "id": "a74a75489f6542b5ade55ab2957ab482"
+    }
+  ]
+}
