@@ -1,16 +1,19 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "email-image-worker-imap",
+  "name": "email-image-worker-simple",
   "main": "src/index-imap.js",
   "compatibility_date": "2026-12-24",
   "ai": {
     "binding": "AI",
     "remote": true
   },
+  "vars": {
+    "IMAGE_MODEL": "@cf/black-forest-labs/flux-2-klein-9b"
+  },
   "kv_namespaces": [
     {
       "binding": "IMAGE_JOBS",
-      "id": "f82cae426759413499a85c006f1ea035"
+      "id": "REPLACE_WITH_NEW_KV_NAMESPACE_ID"
     }
   ]
 }
