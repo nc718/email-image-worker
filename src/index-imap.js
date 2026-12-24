@@ -734,7 +734,7 @@ async function sendImageReply(env, recipient, headers, image, edited = false) {
       : "jpg";
   const raw = [
     `To: ${recipient}`,
-    `Subject: ${encodeMimeHeader("התמונה שביקשת")}`,
+    `Subject: ${encodeMimeHeader("צור תמונה")}`,
     "MIME-Version: 1.0",
     ...replyReferenceHeaders(headers),
     `Content-Type: multipart/mixed; boundary="${boundary}"`,
