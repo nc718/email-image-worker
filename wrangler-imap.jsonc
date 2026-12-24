@@ -7,9 +7,6 @@
     "binding": "AI",
     "remote": true
   },
-  "triggers": {
-    "crons": ["*/2 * * * *"]
-  },
   "kv_namespaces": [
     {
       "binding": "IMAGE_JOBS",
