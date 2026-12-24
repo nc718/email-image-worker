@@ -158,8 +158,8 @@ async function processInbox(env) {
     console.log(`Translation complete for message UID ${message.uid}.`);
     console.log(`Starting ${images.length ? "image editing" : "image generation"} for message UID ${message.uid}.`);
     const image = images.length
-      ? await editImage(englishPrompt, images, env.AI)
-      : await generateImage(englishPrompt, env.AI);
+      ? await editImage(englishPrompt, images, env.AI, env.IMAGE_MODEL)
+      : await generateImage(englishPrompt, env.AI, env.IMAGE_MODEL);
     console.log(`Image ready for message UID ${message.uid} (${image.bytes.byteLength} bytes).`);
     console.log(`Sending reply for message UID ${message.uid}.`);
     await sendImageReply(env, recipient, message.headers, image, images.length > 0);
@@ -641,9 +641,10 @@ async function resizeReferenceImage(image) {
   }
 }
 
-async function editImage(prompt, images, ai) {
+async function editImage(prompt, images, ai, selectedModel) {
   const errors = [];
-  for (const model of EDIT_IMAGE_MODELS) {
+  const models = selectedModel ? [selectedModel] : EDIT_IMAGE_MODELS;
+  for (const model of models) {
     try {
       const form = new FormData();
       form.set("prompt", `Edit the provided reference image(s): ${prompt}`);
@@ -671,9 +672,10 @@ async function editImage(prompt, images, ai) {
   throw new Error(`All image editing models failed. ${errors.join(" | ")}`);
 }
 
-async function generateImage(prompt, ai) {
+async function generateImage(prompt, ai, selectedModel) {
   const errors = [];
-  for (const model of IMAGE_MODELS) {
+  const models = selectedModel ? [selectedModel] : IMAGE_MODELS;
+  for (const model of models) {
     try {
       let result;
       if (model === "@cf/leonardo/phoenix-1.0") {
@@ -684,7 +686,7 @@ async function generateImage(prompt, ai) {
           height: 1024,
           num_steps: 25,
         });
-      } else if (model.endsWith("flux-2-klein-4b")) {
+      } else if (model.endsWith("flux-2-klein-9b") || model.endsWith("flux-2-klein-4b")) {
         const form = new FormData();
         form.set("prompt", prompt);
         form.set("guidance", "8");
